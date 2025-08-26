@@ -27,9 +27,7 @@ export class EventoService {
     return this.http.get<Evento[]>(this.apiUrl);
   }
 
-  // ===================================================
-  // MÉTODOS CRUD COMPLETOS
-  // ===================================================
+  
   createEvento(formData: EventoForm): Observable<Evento> {
     return this.http.post<Evento>(this.apiUrl, formData);
   }

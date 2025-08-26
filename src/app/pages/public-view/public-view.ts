@@ -68,7 +68,7 @@ export class PublicViewComponent implements OnInit {
         this.eventos = eventos;
         this.esportes = esportes;
 
-         this.todasAsEquipes = equipes;       // GUARDE A LISTA COMPLETA DE EQUIPES
+         this.todasAsEquipes = equipes;       
         this.equipesFiltradas = [];
 
         // Extrai os grupos únicos da lista de jogos

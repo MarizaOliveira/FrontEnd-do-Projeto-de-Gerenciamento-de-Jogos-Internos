@@ -43,12 +43,12 @@ export interface RegisterForm {
 })
 export class AuthService {
 
-  // 4. Defini a URL base da nossa API
+ 
   private apiUrl = 'http://localhost:8080'; // Verifique se a porta está correta
 
   private readonly USER_KEY = 'logged_in_user';
 
-  // 5. ADICIONADO: Injetamos o HttpClient para que possamos usá-lo
+ 
   private http = inject(HttpClient);
 
   constructor() { }

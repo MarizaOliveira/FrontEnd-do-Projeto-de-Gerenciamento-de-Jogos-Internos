@@ -21,7 +21,7 @@ export class Login {
     senha: new FormControl('', [Validators.required])
   });
 
-  // A função onSubmit foi corrigida para redirecionar corretamente
+
   onSubmit() {
     if (this.loginForm.valid) {
       const credentials = {
@@ -34,9 +34,7 @@ export class Login {
           console.log('Login bem-sucedido! Utilizador:', user);
           this.authService.setCurrentUser(user);
 
-          // ===================================================
-          // LÓGICA DE REDIRECIONAMENTO CORRIGIDA
-          // ===================================================
+          
           if (user.tipoUsuario === 'ATLETA') {
             console.log('Redirecionando para o painel do atleta...');
             this.router.navigate(['/athlete/dashboard']);
@@ -45,15 +43,15 @@ export class Login {
             console.log('Redirecionando para o painel do coordenador...');
             this.router.navigate(['/coordinator/dashboard']);
 
-          } else if (user.tipoUsuario === 'ARBITRO') { // <-- ADICIONE ESTE BLOCO
+          } else if (user.tipoUsuario === 'ARBITRO') { 
             this.router.navigate(['/referee/dashboard']);
 
-          }  else if (user.tipoUsuario === 'ADMINISTRADOR') { // Use o nome exato do seu Enum
+          }  else if (user.tipoUsuario === 'ADMINISTRADOR') { // Usa o nome exato do seu Enum
             console.log('Redirecionando para o painel do organizador...');
             this.router.navigate(['/admin/dashboard']);
 
           }  else {
-            // No futuro, podemos adicionar uma rota para o ÁRBITRO aqui
+            
             console.error('Tipo de utilizador não reconhecido para redirecionamento:', user.tipoUsuario);
             // Por segurança, se não soubermos para onde ir, voltamos ao login
             this.router.navigate(['/login']);

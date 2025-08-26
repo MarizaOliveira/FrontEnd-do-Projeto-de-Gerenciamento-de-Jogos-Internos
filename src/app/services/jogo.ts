@@ -25,7 +25,7 @@ export interface Jogo {
   nomeArbitro: string | null;
 }
 
-// Interface que espelha o seu ResultadoForm.java
+// Interface que espelha o ResultadoForm.java
 export interface ResultadoForm {
   placarEquipeA?: number | null;
   placarEquipeB?: number | null;

@@ -77,10 +77,7 @@ export class AthleteDashboard implements OnInit {
 
   saveEquipe(): void {
     if (!this.equipeForm.valid || !this.editingEquipe) return;
-    
-    // O seu EquipeForm espera mais campos, mas para editar apenas o nome,
-    // podemos enviar um objeto parcial se o seu backend permitir.
-    // Se não permitir, teríamos de enviar todos os outros campos como 'null' ou '0'.
+  
     const formData = { nome: this.equipeForm.value.nome! };
 
     this.equipeService.updateEquipe(this.editingEquipe.idEquipe, formData).subscribe({
@@ -157,9 +154,8 @@ export class AthleteDashboard implements OnInit {
     }
   }
 
-  // ===============================================================
   // 2. NOVA FUNÇÃO ADICIONADA PARA O ACORDEÃO
-  // ===============================================================
+
   /**
    * Chamado ao clicar no cabeçalho de uma equipa.
    * Abre a equipa clicada ou fecha-a se já estiver aberta.

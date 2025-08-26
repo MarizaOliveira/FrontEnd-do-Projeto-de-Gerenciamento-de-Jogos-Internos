@@ -1,5 +1,5 @@
 <header class="main-header">
-  <!-- 1. O título agora mostra o nome do coordenador -->
+  <!-- 1. O título mostra o nome do coordenador -->
   <h1>Painel do Coordenador: {{ currentUser?.nomeCompleto }}</h1>
   <nav>
     <a href="#" (click)="onLogout()">Sair</a>
@@ -12,7 +12,7 @@
   </div>
 
   <div *ngIf="!isLoading" class="info-card">
-    <!-- 2. Adicionámos a matrícula e o nome do curso -->
+    <!-- 2. Adicioná a matrícula e o nome do curso -->
     <h3>Atletas do seu Curso</h3>
     <p class="subtitle" *ngIf="currentUser">
       Matrícula: {{ currentUser.matricula }} | A gerir atletas do curso: <strong>{{ nomeCurso }}</strong>
