@@ -1,0 +1,117 @@
+<header class="main-header">
+  <h1>Painel do Árbitro</h1>
+  <nav>
+    <a href="#" (click)="onLogout()">Sair</a>
+  </nav>
+</header>
+
+<div class="dashboard-container">
+  <div *ngIf="isLoading" class="loading-container">
+    <p>A carregar lista de jogos...</p>
+  </div>
+
+  <div *ngIf="!isLoading" class="info-card">
+    <h3>Lista de Jogos</h3>
+
+    <div class="filters-container" [formGroup]="filtersForm">
+      <div class="form-group">
+        <label for="evento">Filtrar por Evento</label>
+        <select id="evento" formControlName="eventoId">
+          <option [ngValue]="null">Todos os Eventos</option>
+          <option *ngFor="let evento of eventos" [ngValue]="evento.idEvento">{{ evento.nome }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="esporte">Filtrar por Esporte</label>
+        <select id="esporte" formControlName="esporteId">
+          <option [ngValue]="null">Todos os Esportes</option>
+          <option *ngFor="let esporte of esportes" [ngValue]="esporte.idEsporte">{{ esporte.nome }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="games-grid">
+      <div class="game-card" *ngFor="let jogo of jogosFiltrados">
+        <div class="game-header">
+          <span class="game-phase">{{ jogo.fase.replace('_', ' ') }}</span>
+          <span class="game-status" [ngClass]="jogo.status.toLowerCase()">{{ jogo.status }}</span>
+        </div>
+        <div class="game-body">
+          <div class="team">{{ jogo.nomeEquipeA }}</div>
+          <div class="score-container" *ngIf="jogo.status === 'FINALIZADO' || jogo.status === 'WO'">
+            <span class="score">{{ jogo.placarEquipeA ?? 'W' }} - {{ jogo.placarEquipeB ?? 'O' }}</span>
+            <span class="penalty-score" *ngIf="jogo.penaltiPlacarA !== null && jogo.penaltiPlacarB !== null">
+              ({{ jogo.penaltiPlacarA }} - {{ jogo.penaltiPlacarB }})
+            </span>
+          </div>
+          <div class="vs" *ngIf="jogo.status === 'AGENDADO'">VS</div>
+          <div class="team">{{ jogo.nomeEquipeB }}</div>
+        </div>
+        <div class="game-footer">
+          <p>{{ jogo.dataHora | date:'dd/MM/yyyy HH:mm' }}</p>
+          <button *ngIf="jogo.status === 'AGENDADO'" class="btn btn-primary" (click)="openResultModal(jogo)">
+            Registar Resultado
+          </button>
+          <button *ngIf="jogo.status === 'WO'" class="btn btn-secondary" (click)="desfazerWo(jogo.idJogo)">
+            Desfazer W.O.
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Registo de Resultado -->
+<div class="modal-overlay" *ngIf="showModal && selectedJogo">
+  <div class="modal-content">
+    <h4>Registar Resultado</h4>
+    <p><strong>{{ selectedJogo.nomeEquipeA }}</strong> vs <strong>{{ selectedJogo.nomeEquipeB }}</strong></p>
+
+    <form [formGroup]="resultForm" (ngSubmit)="onSubmitResult()">
+      <div class="form-group-inline">
+        <input type="checkbox" id="wo" formControlName="wo">
+        <label for="wo">Foi W.O.?</label>
+      </div>
+
+      <div *ngIf="resultForm.get('wo')?.value" class="form-group">
+        <label for="idEquipeVencedoraWo">Equipa Vencedora por W.O.</label>
+        <select id="idEquipeVencedoraWo" formControlName="idEquipeVencedoraWo">
+          <option [ngValue]="null" disabled>Selecione a equipa vencedora</option>
+          <option [ngValue]="selectedJogo.idEquipeA">{{ selectedJogo.nomeEquipeA }}</option>
+          <option [ngValue]="selectedJogo.idEquipeB">{{ selectedJogo.nomeEquipeB }}</option>
+        </select>
+      </div>
+
+      <div *ngIf="!resultForm.get('wo')?.value" class="form-row">
+        <div class="form-group">
+          <label>{{ selectedJogo.nomeEquipeA }}</label>
+          <input type="number" formControlName="placarEquipeA" min="0">
+        </div>
+        <div class="form-group">
+          <label>{{ selectedJogo.nomeEquipeB }}</label>
+          <input type="number" formControlName="placarEquipeB" min="0">
+        </div>
+      </div>
+
+      <div *ngIf="showPenaltyFields" class="penalty-section">
+        <hr>
+        <p class="penalty-title">Resultado dos Penáltis (Mata-Mata)</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>{{ selectedJogo.nomeEquipeA }}</label>
+            <input type="number" formControlName="penaltiPlacarA" min="0">
+          </div>
+          <div class="form-group">
+            <label>{{ selectedJogo.nomeEquipeB }}</label>
+            <input type="number" formControlName="penaltiPlacarB" min="0">
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="!resultForm.valid">Salvar Resultado</button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,130 @@
+/* Usamos :host para estilizar o container do nosso componente */
+:host {
+  display: flex;
+  justify-content: center; /* Centraliza horizontalmente */
+  align-items: center;    /* Centraliza verticalmente */
+  height: 100vh;          /* Ocupa 100% da altura da tela */
+  background-color: #f0f2f5; /* Um fundo cinza claro para a página */
+}
+
+.login-card {
+  background-color: white;
+  padding: 2rem 3rem; /* Espaçamento interno */
+  border-radius: 8px; /* Cantos arredondados */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra suave */
+  width: 100%;
+  max-width: 400px; /* Largura máxima do card */
+  text-align: center; /* Centraliza o texto dentro do card */
+}
+
+h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.75rem;
+  color: #1d2129;
+}
+
+p {
+  margin-bottom: 1.5rem;
+  color: #606770;
+}
+
+.form-group {
+  text-align: left; /* Alinha os labels à esquerda */
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #4b4f56;
+}
+
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #dddfe2;
+  border-radius: 6px;
+  font-size: 1rem;
+  box-sizing: border-box; /* Garante que o padding não aumente a largura */
+}
+
+.btn-login {
+  width: 100%;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #1877f2; /* Azul do Facebook, uma cor familiar */
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer; /* Muda o cursor para uma mãozinha */
+  transition: background-color 0.3s ease; /* Efeito suave ao passar o mouse */
+}
+
+.btn-login:hover {
+  background-color: #166fe5; /* Um azul um pouco mais escuro */
+}
+
+.register-link {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.register-link a {
+  color: #1877f2;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+/* Estilos para os botões de ação */
+.form-actions {
+  display: flex;
+  gap: 1rem; /* Espaço entre os botões */
+  margin-top: 1.5rem;
+}
+
+/* Faz com que cada botão ocupe o espaço disponível */
+.form-actions .btn {
+  flex: 1;
+}
+
+/* Renomeamos o botão de login para ser consistente */
+.btn-primary {
+  width: 100%;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #1877f2;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #166fe5;
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #dddfe2;
+  border-radius: 6px;
+  background-color: #f0f2f5;
+  color: #4b4f56;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background-color: #e4e6eb;
+}

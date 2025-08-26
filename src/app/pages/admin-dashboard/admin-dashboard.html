@@ -1,0 +1,303 @@
+<div class="admin-layout">
+  <!-- Menu Lateral -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h3>Admin</h3>
+      <p>Gestão do Sistema</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a (click)="changeMenu('torneio')" [class.active]="activeMenu === 'torneio'">Gestão de Torneio</a>
+      <a (click)="changeMenu('eventos')" [class.active]="activeMenu === 'eventos'">Gerir Eventos</a>
+      <a (click)="changeMenu('esportes')" [class.active]="activeMenu === 'esportes'">Gerir Esportes</a>
+      <a (click)="changeMenu('cursos')" [class.active]="activeMenu === 'cursos'">Gerir Cursos</a>
+      <a (click)="changeMenu('campus')" [class.active]="activeMenu === 'campus'">Gerir Campus</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a (click)="onLogout()">Sair</a>
+    </div>
+  </aside>
+
+  <!-- Conteúdo Principal -->
+  <main class="main-content">
+
+    <main class="main-content">
+    <!-- Secção de Gestão de Torneio -->
+    <div *ngIf="activeMenu === 'torneio'">
+      <div class="content-header">
+        <h2>Ações do Torneio</h2>
+        <p>Selecione um evento e um esporte para gerir as fases do torneio.</p>
+      </div>
+      <div class="action-card">
+        <!-- Formulário para selecionar evento e esporte -->
+        <form [formGroup]="torneioForm">
+          <div class="filters-container">
+            <div class="form-group">
+              <label for="torneioEvento">Evento</label>
+              <select id="torneioEvento" formControlName="eventoId">
+                <option [ngValue]="null" disabled>Selecione um evento</option>
+                <option *ngFor="let evento of eventos" [ngValue]="evento.idEvento">{{ evento.nome }}</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="torneioEsporte">Esporte</label>
+              <select id="torneioEsporte" formControlName="esporteId">
+                <option [ngValue]="null" disabled>Selecione um esporte</option>
+                <option *ngFor="let esporte of esportes" [ngValue]="esporte.idEsporte">{{ esporte.nome }}</option>
+              </select>
+            </div>
+          </div>
+        </form>
+
+        <hr class="divider">
+
+        <h4>Gerar Fases</h4>
+        <div class="action-buttons">
+          <button class="btn btn-primary" (click)="gerarGrupos()" [disabled]="!torneioForm.valid">Gerar Grupos e Jogos</button>
+          <button class="btn btn-secondary" (click)="gerarQuartas()" [disabled]="!torneioForm.valid">Gerar Quartas de Final</button>
+          <button class="btn btn-secondary" (click)="gerarSemifinal()" [disabled]="!torneioForm.valid">Gerar Semifinal</button>
+          <button class="btn btn-secondary" (click)="gerarFinal()" [disabled]="!torneioForm.valid">Gerar Final</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Secção de Gestão de Campus -->
+    <div *ngIf="activeMenu === 'campus'">
+      <div class="content-header">
+        <h2>Gerir Campus</h2>
+        <button class="btn btn-primary" (click)="openCampusModal()">Novo Campus</button>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th class="actions-header">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let campus of campi">
+              <td>{{ campus.idCampus }}</td>
+              <td>{{ campus.nome }}</td>
+              <td class="actions-cell">
+                <button class="btn-icon" (click)="openCampusModal(campus)">Editar</button>
+                <button class="btn-icon btn-danger" (click)="deleteCampus(campus.idCampus)">Excluir</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Secção de Gestão de Cursos -->
+    <div *ngIf="activeMenu === 'cursos'">
+      <div class="content-header">
+        <h2>Gerir Cursos</h2>
+        <button class="btn btn-primary" (click)="openCursoModal()">Novo Curso</button>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>Nível</th>
+              <th>Campus</th>
+              <th>Coordenador</th>
+              <th class="actions-header">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let curso of cursos">
+              <td>{{ curso.idCurso }}</td>
+              <td>{{ curso.nome }}</td>
+              <td>{{ curso.nivel }}</td>
+              <td>{{ curso.nomeCampus }}</td>
+              <td>{{ curso.nomeCoordenador }}</td>
+              <td class="actions-cell">
+                <button class="btn-icon" (click)="openCursoModal(curso)">Editar</button>
+                <button class="btn-icon btn-danger" (click)="deleteCurso(curso.idCurso)">Excluir</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Secção de Gestão de Esportes -->
+    <div *ngIf="activeMenu === 'esportes'">
+      <div class="content-header">
+        <h2>Gerir Esportes</h2>
+        <button class="btn btn-primary" (click)="openEsporteModal()">Novo Esporte</button>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>Mín. Atletas</th>
+              <th>Máx. Atletas</th>
+              <th class="actions-header">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let esporte of esportes">
+              <td>{{ esporte.idEsporte }}</td>
+              <td>{{ esporte.nome }}</td>
+              <td>{{ esporte.minAtletas }}</td>
+              <td>{{ esporte.maxAtletas }}</td>
+              <td class="actions-cell">
+                <button class="btn-icon" (click)="openEsporteModal(esporte)">Editar</button>
+                <button class="btn-icon btn-danger" (click)="deleteEsporte(esporte.idEsporte)">Excluir</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Secção de Gestão de Eventos -->
+    <div *ngIf="activeMenu === 'eventos'">
+      <div class="content-header">
+        <h2>Gerir Eventos</h2>
+        <button class="btn btn-primary" (click)="openEventoModal()">Novo Evento</button>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>Nível de Competição</th>
+              <th class="actions-header">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let evento of eventos">
+              <td>{{ evento.idEvento }}</td>
+              <td>{{ evento.nome }}</td>
+              <td>{{ evento.nivelCompeticao }}</td>
+              <td class="actions-cell">
+                <button class="btn-icon" (click)="openEventoModal(evento)">Editar</button>
+                <button class="btn-icon btn-danger" (click)="deleteEvento(evento.idEvento)">Excluir</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+    
+  </main>
+
+<!-- Modal para Criar/Editar Campus -->
+<div class="modal-overlay" *ngIf="showCampusModal">
+  <div class="modal-content">
+    <h4>{{ editingCampus ? 'Editar Campus' : 'Novo Campus' }}</h4>
+    <form [formGroup]="campusForm" (ngSubmit)="saveCampus()">
+      <div class="form-group">
+        <label for="nome">Nome do Campus</label>
+        <input type="text" id="nome" formControlName="nome">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" (click)="closeCampusModal()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="!campusForm.valid">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal para Criar/Editar Curso ATUALIZADO -->
+
+<div class="modal-overlay" *ngIf="showCursoModal">
+  <div class="modal-content">
+    <h4>{{ editingCurso ? 'Editar Curso' : 'Novo Curso' }}</h4>
+    <form [formGroup]="cursoForm" (ngSubmit)="saveCurso()">
+      <div class="form-group">
+        <label for="nome">Nome do Curso</label>
+        <input type="text" id="nome" formControlName="nome">
+      </div>
+      <div class="form-group">
+        <label for="nivel">Nível</label>
+        <select id="nivel" formControlName="nivel">
+          <option [ngValue]="null" disabled>Selecione um nível</option>
+          <option value="INTEGRADO">Integrado</option>
+          <option value="TECNICO">Técnico</option>
+          <option value="SUPERIOR">Superior</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="idCampus">Campus</label>
+        <select id="idCampus" formControlName="idCampus">
+          <option [ngValue]="null" disabled>Selecione um campus</option>
+          <option *ngFor="let campus of campi" [ngValue]="campus.idCampus">{{ campus.nome }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="idCoordenador">Coordenador</label>
+        <select id="idCoordenador" formControlName="idCoordenador">
+          <option [ngValue]="null" disabled>Selecione um coordenador</option>
+          <option *ngFor="let coordenador of coordenadores" [ngValue]="coordenador.idCoordenador">{{ coordenador.nomeCompleto }}</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" (click)="closeCursoModal()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="!cursoForm.valid">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal para Criar/Editar Esporte -->
+<div class="modal-overlay" *ngIf="showEsporteModal">
+  <div class="modal-content">
+    <h4>{{ editingEsporte ? 'Editar Esporte' : 'Novo Esporte' }}</h4>
+    <form [formGroup]="esporteForm" (ngSubmit)="saveEsporte()">
+      <div class="form-group">
+        <label for="nome">Nome do Esporte</label>
+        <input type="text" id="nome" formControlName="nome">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="minAtletas">Mínimo de Atletas</label>
+          <input type="number" id="minAtletas" formControlName="minAtletas">
+        </div>
+        <div class="form-group">
+          <label for="maxAtletas">Máximo de Atletas</label>
+          <input type="number" id="maxAtletas" formControlName="maxAtletas">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" (click)="closeEsporteModal()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="!esporteForm.valid">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal para Criar/Editar Evento -->
+<div class="modal-overlay" *ngIf="showEventoModal">
+  <div class="modal-content">
+    <h4>{{ editingEvento ? 'Editar Evento' : 'Novo Evento' }}</h4>
+    <form [formGroup]="eventoForm" (ngSubmit)="saveEvento()">
+      <div class="form-group">
+        <label for="nome">Nome do Evento</label>
+        <input type="text" id="nome" formControlName="nome">
+      </div>
+      <div class="form-group">
+        <label for="nivelCompeticao">Nível de Competição</label>
+        <select id="nivelCompeticao" formControlName="nivelCompeticao">
+          <option [ngValue]="null" disabled>Selecione um nível</option>
+          <option value="INTEGRADO">Integrado</option>
+          <option value="TECNICO">Técnico</option>
+          <option value="SUPERIOR">Superior</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" (click)="closeEventoModal()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="!eventoForm.valid">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>

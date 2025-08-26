@@ -1,0 +1,305 @@
+:host {
+  display: block;
+  background-color: #f0f2f5;
+  min-height: 100vh;
+}
+
+/* Header Principal */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  color: #333;
+}
+
+.main-header h1 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.main-header nav a {
+  margin-left: 1.5rem;
+  text-decoration: none;
+  color: #1877f2;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* Container do Dashboard */
+.dashboard-container {
+  padding: 2rem;
+}
+
+.welcome-card {
+  background-color: #ffffff;
+  padding: 1.5rem 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+}
+
+.welcome-card h2 {
+  margin: 0 0 0.5rem 0;
+}
+
+.welcome-card p {
+  margin: 0;
+  color: #606770;
+}
+
+.dashboard-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.info-card {
+  background-color: #ffffff;
+  padding: 1.5rem 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.info-card h3 {
+  margin-top: 0;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.info-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.info-card ul li {
+  padding: 0.5rem 0;
+  color: #333;
+}
+
+.info-card ul li strong {
+  color: #1d2129;
+  margin-right: 0.5rem;
+}
+
+.card-actions {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  gap: 1rem;
+}
+
+/* Estilos de Botões */
+.btn {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn-primary {
+  background-color: #1877f2;
+  color: white;
+}
+
+.btn-secondary {
+  background-color: #e4e6eb;
+  color: #333;
+}
+
+.btn-danger {
+  background-color: #fa383e;
+  color: white;
+}
+
+/* Lista de Equipes */
+.team-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.team-name {
+  font-weight: 600;
+}
+
+.team-sport {
+  background-color: #e7f3ff;
+  color: #1877f2;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+.no-teams-message {
+  color: #606770;
+  font-style: italic;
+}
+
+
+/* Estilos para o Modal de Confirmação        */
+
+.modal-overlay {
+  position: fixed; /* Fica por cima de todo o conteúdo */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); /* Fundo escuro semi-transparente */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* Garante que fica à frente de tudo */
+}
+
+.modal-content {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+}
+
+.modal-content h4 {
+  margin-top: 0;
+  font-size: 1.5rem;
+}
+
+.modal-content p {
+  margin-bottom: 2rem;
+  color: #606770;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+
+/* Estilos para o Modal de Edição             */
+
+
+.modal-content .form-group {
+  text-align: left;
+  margin-bottom: 1rem;
+}
+
+.modal-content label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #4b4f56;
+}
+
+.modal-content input[type="text"] {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #dddfe2;
+  border-radius: 6px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+
+/* Estilos para o Acordeão de Equipas         */
+
+.accordion-item {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 1rem 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  flex-grow: 1;
+  align-items: center;
+}
+
+.accordion-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+}
+
+.accordion-panel.open {
+  max-height: 500px; /* Um valor alto para permitir a expansão */
+  transition: max-height 0.4s ease-in;
+}
+
+.team-details {
+  padding: 0 0.5rem 1rem 0.5rem;
+}
+
+/* Estilo da seta */
+.arrow {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #606770;
+  border-bottom: 2px solid #606770;
+  transform: rotate(45deg);
+  transition: transform 0.3s ease;
+  margin-left: 1rem;
+}
+
+.arrow.open {
+  transform: rotate(-135deg);
+}
+
+/* Estilos para o botão desabilitado e a sua mensagem */
+.disabled-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.disabled-wrapper .btn[disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.disabled-wrapper .tooltip {
+  visibility: hidden;
+  width: 220px;
+  background-color: #555;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%; /* Posição acima do botão */
+  left: 50%;
+  margin-left: -110px; /* Metade da largura para centralizar */
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.disabled-wrapper:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}

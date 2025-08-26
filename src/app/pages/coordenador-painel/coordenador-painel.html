@@ -1,0 +1,58 @@
+<header class="main-header">
+  <!-- 1. O título agora mostra o nome do coordenador -->
+  <h1>Painel do Coordenador: {{ currentUser?.nomeCompleto }}</h1>
+  <nav>
+    <a href="#" (click)="onLogout()">Sair</a>
+  </nav>
+</header>
+
+<div class="dashboard-container">
+  <div *ngIf="isLoading" class="loading-container">
+    <p>A carregar atletas...</p>
+  </div>
+
+  <div *ngIf="!isLoading" class="info-card">
+    <!-- 2. Adicionámos a matrícula e o nome do curso -->
+    <h3>Atletas do seu Curso</h3>
+    <p class="subtitle" *ngIf="currentUser">
+      Matrícula: {{ currentUser.matricula }} | A gerir atletas do curso: <strong>{{ nomeCurso }}</strong>
+    </p>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome Completo</th>
+            <th>Apelido</th>
+            <th>Matrícula</th>
+            <th>Status de Técnico</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let atleta of atletasDoCurso">
+            <td>{{ atleta.nomeCompleto }}</td>
+            <td>{{ atleta.apelido }}</td>
+            <td>{{ atleta.matricula }}</td>
+            <td>
+              <span class="status" [class.habilitado]="atleta.tecnicoHabilitado">
+                {{ atleta.tecnicoHabilitado ? 'Habilitado' : 'Não Habilitado' }}
+              </span>
+            </td>
+            <td>
+              <button class="btn"
+                      [class.btn-habilitar]="!atleta.tecnicoHabilitado"
+                      [class.btn-desabilitar]="atleta.tecnicoHabilitado"
+                      (click)="toggleTecnicoStatus(atleta)">
+                {{ atleta.tecnicoHabilitado ? 'Desabilitar' : 'Habilitar' }}
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="atletasDoCurso.length === 0">
+            <td colspan="5" class="no-data">Nenhum atleta encontrado para este curso.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

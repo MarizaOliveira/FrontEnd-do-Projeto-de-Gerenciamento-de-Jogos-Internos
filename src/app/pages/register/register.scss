@@ -1,0 +1,134 @@
+/* Usamos :host para estilizar o container do nosso componente, centralizando tudo */
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 1rem; /* Adicionamos padding para ecrãs menores */
+  background-color: #f0f2f5;
+  min-height: 100vh; /* Garante que ocupa pelo menos a altura toda do ecrã */
+}
+
+.register-card {
+  background-color: white;
+  padding: 2rem 3rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 600px; /* Um pouco mais largo para acomodar mais campos */
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.75rem;
+  color: #1d2129;
+}
+
+p {
+  margin-bottom: 1.5rem;
+  color: #606770;
+}
+
+.form-group {
+  text-align: left;
+  margin-bottom: 1rem;
+}
+
+/* Nova classe para colocar campos lado a lado */
+.form-row {
+  display: flex;
+  gap: 1rem; /* Espaço entre os campos */
+}
+
+/* Faz com que cada campo na linha ocupe o espaço disponível */
+.form-row .form-group {
+  flex: 1;
+}
+
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #4b4f56;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="tel"],
+select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #dddfe2;
+  border-radius: 6px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  background-color: #f5f6f7; /* Um fundo levemente cinza para os inputs */
+}
+
+.btn-register {
+  width: 100%;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #42b72a; /* Um verde, comum em botões de registo */
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 1rem; /* Espaço acima do botão */
+  transition: background-color 0.3s ease;
+}
+
+.btn-register:hover {
+  background-color: #36a420; /* Um verde um pouco mais escuro */
+}
+
+.login-link {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.login-link a {
+  color: #1877f2;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/* ========================================== */
+/* Estilos para a Validação de Erros          */
+/* ========================================== */
+
+/* Estilo para o campo de input quando está inválido */
+.is-invalid {
+  border-color: #dc3545; /* Vermelho para a borda */
+}
+
+/* Estilo para a mensagem de erro */
+.error-message {
+  color: #dc3545; /* Vermelho para o texto */
+  font-size: 0.875em; /* Tamanho de fonte um pouco menor */
+  margin-top: 0.25rem; /* Pequeno espaço acima da mensagem */
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #dddfe2;
+  border-radius: 6px;
+  background-color: #f0f2f5;
+  color: #4b4f56;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background-color: #e4e6eb;
+}

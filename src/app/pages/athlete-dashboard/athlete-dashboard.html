@@ -1,0 +1,159 @@
+<!-- Navbar -->
+<header class="main-header">
+  <h1>Jogos Internos IFS</h1>
+  <nav>
+    <a href="#" (click)="logout()">Sair</a>
+  </nav>
+</header>
+
+<!-- Ecrã de Carregamento -->
+<div *ngIf="isLoading" class="loading-container">
+  <p>A carregar dados do atleta...</p>
+</div>
+
+<!-- Conteúdo do Painel -->
+<div *ngIf="!isLoading && atleta" class="dashboard-container">
+  <!-- Card de Boas-Vindas -->
+  <div class="welcome-card">
+    <h2>Bem-vindo, {{ atleta.nomeCompleto }}!</h2>
+    <p>Aqui você pode gerir as suas informações e equipes.</p>
+  </div>
+
+  <div class="dashboard-content">
+    <!-- Card de Informações Pessoais -->
+    <div class="info-card">
+      <h3>Minhas Informações</h3>
+      <ul>
+        <li><strong>Nome Completo:</strong> {{ atleta.nomeCompleto }}</li>
+        <li><strong>Apelido:</strong> {{ atleta.apelido }}</li>
+        <li><strong>Matrícula:</strong> {{ atleta.matricula }}</li>
+        <li><strong>Email:</strong> {{ atleta.email }}</li>
+        <li><strong>Telefone:</strong> {{ atleta.telefone }}</li>
+        <li><strong>Curso:</strong> {{ atleta.nomeCurso }} ({{ atleta.nomeCampus }})</li>
+      </ul>
+      <div class="card-actions">
+        <button class="btn btn-secondary" (click)="onEditClick()">Editar Perfil</button>
+        <button class="btn btn-danger" (click)="onDeleteClick()">Excluir Conta</button>
+      </div>
+    </div>
+
+    <!-- Card de Equipas com Acordeão e Ações -->
+    <div class="info-card">
+      <h3>Minhas Equipes</h3>
+      <p *ngIf="!atleta.equipes || atleta.equipes.length === 0" class="no-teams-message">
+        Você ainda não faz parte de nenhuma equipe.
+      </p>
+
+      <div class="accordion" *ngIf="atleta.equipes && atleta.equipes.length > 0">
+        <div class="accordion-item" *ngFor="let equipe of atleta.equipes">
+          <button class="accordion-header" (click)="toggleEquipe(equipe.idEquipe)">
+            <div class="header-content">
+              <span class="team-name">{{ equipe.nome }}</span>
+              <span class="team-sport">{{ equipe.nomeEsporte }}</span>
+            </div>
+            <span class="arrow" [class.open]="equipeAbertaId === equipe.idEquipe"></span>
+          </button>
+          <div class="accordion-panel" [class.open]="equipeAbertaId === equipe.idEquipe">
+            <div class="team-details">
+              <p><strong>Curso:</strong> {{ equipe.nomeCurso }} ({{ equipe.nomeCampus }})</p>
+              <p><strong>Técnico:</strong> {{ equipe.tecnico?.apelido || 'Não definido' }}</p>
+              <strong>Jogadores:</strong>
+              <ul class="player-list">
+                <li *ngFor="let jogador of equipe.atletas">{{ jogador.apelido }}</li>
+              </ul>
+              <!-- BOTÕES DE AÇÃO PARA O TÉCNICO -->
+              <div class="team-actions" *ngIf="atleta.idAtleta === equipe.tecnico?.id">
+                <button class="btn-icon" (click)="openEquipeEditModal(equipe)">Editar Nome</button>
+                <button class="btn-icon btn-danger" (click)="deleteEquipe(equipe.idEquipe)">Excluir Equipe</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button *ngIf="atleta.tecnicoHabilitado" class="btn btn-primary" routerLink="/athlete/team-creation">
+          Criar Nova equipe
+        </button>
+        <div *ngIf="!atleta.tecnicoHabilitado" class="disabled-wrapper">
+          <button class="btn btn-primary" disabled>Criar Nova Equipe</button>
+          <span class="tooltip">Você não tem autorização para realizar esta ação.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modais (de Perfil e Excluir Conta) -->
+
+<!-- Modal para Editar Equipe -->
+<div class="modal-overlay" *ngIf="showEquipeEditModal">
+  <div class="modal-content">
+    <h4>Editar Nome da Equipe</h4>
+    <form [formGroup]="equipeForm" (ngSubmit)="saveEquipe()">
+      <div class="form-group">
+        <label for="nomeEquipe">Nome da Equipe</label>
+        <input type="text" id="nomeEquipe" formControlName="nome">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" (click)="closeEquipeEditModal()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="!equipeForm.valid">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<!-- Modal de Confirmação de Exclusão -->
+<div class="modal-overlay" *ngIf="showDeleteConfirm">
+  <div class="modal-content">
+    <h4>Confirmar Exclusão</h4>
+    <p>Você tem a certeza que deseja excluir a sua conta? Esta ação não pode ser desfeita.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" (click)="cancelDelete()">NÃO</button>
+      <button class="btn btn-danger" (click)="confirmDelete()">SIM, EXCLUIR</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Edição de Perfil -->
+<div class="modal-overlay" *ngIf="showEditModal">
+  <div class="modal-content">
+    <h4>Editar Perfil</h4>
+    <p>Atualize as suas informações pessoais.</p>
+    <form [formGroup]="editForm" (ngSubmit)="onSubmitEdit()">
+      <div class="form-group">
+        <label for="nomeCompleto">Nome Completo</label>
+        <input type="text" id="nomeCompleto" formControlName="nomeCompleto">
+      </div>
+      <div class="form-group">
+        <label for="apelido">Apelido</label>
+        <input type="text" id="apelido" formControlName="apelido">
+      </div>
+      <div class="form-group">
+        <label for="telefone">Telefone</label>
+        <input type="text" id="telefone" formControlName="telefone">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" (click)="cancelEdit()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="!editForm.valid">Salvar Alterações</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="showEquipeEditModal">
+  <div class="modal-content">
+    <h4>Editar Nome da Equipe</h4>
+    <form [formGroup]="equipeForm" (ngSubmit)="saveEquipe()">
+      <div class="form-group">
+        <label for="nomeEquipe">Nome da Equipa</label>
+        <input type="text" id="nomeEquipe" formControlName="nome">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" (click)="closeEquipeEditModal()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="!equipeForm.valid">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>

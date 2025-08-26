@@ -1,0 +1,74 @@
+// Reutilizamos estilos dos outros painéis
+:host { display: block; background-color: #f0f2f5; min-height: 100vh; }
+.main-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background-color: #ffffff; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); }
+.main-header h1 { font-size: 1.5rem; margin: 0; }
+.main-header nav a { text-decoration: none; color: #1877f2; font-weight: 600; cursor: pointer; }
+.dashboard-container { padding: 2rem; }
+.info-card { background-color: #ffffff; padding: 1.5rem 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); }
+.info-card h3 { margin-top: 0; }
+.btn { padding: 0.6rem 1.2rem; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
+.btn-primary { background-color: #1877f2; color: white; }
+.btn-secondary { background-color: #e4e6eb; color: #333; }
+
+/* Estilos específicos para a lista de jogos */
+.games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.game-card { border: 1px solid #e0e0e0; border-radius: 8px; display: flex; flex-direction: column; }
+.game-header { display: flex; justify-content: space-between; padding: 0.75rem 1rem; background-color: #f8f9fa; border-bottom: 1px solid #e0e0e0; }
+.game-phase { font-weight: 600; text-transform: capitalize; }
+.game-status { font-size: 0.8rem; padding: 0.2rem 0.5rem; border-radius: 12px; text-transform: capitalize; }
+.agendado { background-color: #e8f0fe; color: #1967d2; }
+.finalizado { background-color: #e6f4ea; color: #137333; }
+.wo { background-color: #fce8e6; color: #c5221f; }
+.game-body { padding: 1.5rem 1rem; text-align: center; }
+.team { font-size: 1.1rem; font-weight: 600; }
+.vs { font-size: 1rem; color: #606770; margin: 0.5rem 0; }
+.game-footer { padding: 0.75rem 1rem; border-top: 1px solid #e0e0e0; text-align: center; margin-top: auto; }
+.game-footer p { margin: 0 0 0.75rem 0; font-size: 0.9rem; color: #606770; }
+
+/* Estilos do Modal */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+.modal-content { background-color: white; padding: 2rem; border-radius: 8px; width: 100%; max-width: 500px; }
+.modal-content h4 { margin-top: 0; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem; }
+.form-group { margin-bottom: 1rem; }
+.form-group-inline { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
+.form-row { display: flex; gap: 1rem; }
+.form-row .form-group { flex: 1; }
+label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+input[type="number"], select { width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc; }
+
+
+/* Estilos para a secção de penáltis */
+.penalty-section {
+  margin-top: 1.5rem;
+}
+
+.penalty-title {
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #1d2129;
+}
+
+/* Estilos para os Filtros e Placar */
+.filters-container {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+.score-container {
+  margin: 0.5rem 0;
+  text-align: center;
+}
+.score {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #1d2129;
+}
+.penalty-score {
+  display: block;
+  font-size: 0.9rem;
+  color: #606770;
+}

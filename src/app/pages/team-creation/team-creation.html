@@ -1,0 +1,67 @@
+<header class="main-header">
+  <h1>Criar Nova Equipe</h1>
+  <nav>
+    <a routerLink="/athlete/dashboard">Voltar ao Painel</a>
+  </nav>
+</header>
+
+<div class="form-container">
+  <div class="form-card" *ngIf="form">
+    <p>Preencha os dados para registar a sua nova equipe.</p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <!-- Nome da Equipe -->
+      <div class="form-group">
+        <label for="nome">Nome da Equipe</label>
+        <input type="text" id="nome" formControlName="nome">
+      </div>
+
+      <!-- Linha para Evento e Esporte -->
+      <div class="form-row">
+        <!-- Seleção de Evento (agora filtrado) -->
+        <div class="form-group">
+          <label for="idEvento">Evento</label>
+          <select id="idEvento" formControlName="idEvento">
+            <option [ngValue]="null" disabled>Selecione um evento</option>
+            <option *ngFor="let evento of eventosFiltrados" [ngValue]="evento.idEvento">
+              {{ evento.nome }}
+            </option>
+          </select>
+        </div>
+
+        <!-- Seleção de esporte -->
+        <div class="form-group">
+          <label for="idEsporte">Esporte</label>
+          <select id="idEsporte" formControlName="idEsporte">
+            <option [ngValue]="null" disabled>Selecione um esporte</option>
+            <option *ngFor="let esporte of esportes" [ngValue]="esporte.idEsporte">
+              {{ esporte.nome }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Seleção de Atletas -->
+      <div class="form-group">
+        <label>Selecione os Atletas</label>
+        <p class="subtitle">Apenas atletas do seu curso ({{ nomeCurso }}) são listados. Você (técnico) já está incluído.</p>
+        <div class="athlete-list">
+          <div *ngIf="currentUser" class="athlete-item">
+            <input type="checkbox" [id]="'atleta-' + currentUser.idAtleta" [checked]="true" [disabled]="true">
+            <label [for]="'atleta-' + currentUser.idAtleta"><strong>{{ currentUser.apelido }} (Técnico)</strong></label>
+          </div>
+          <div *ngFor="let atleta of outrosAtletasDoCurso" class="athlete-item">
+            <input type="checkbox" [id]="'atleta-' + atleta.idAtleta" [value]="atleta.idAtleta" (change)="onAthleteChange($event)">
+            <label [for]="'atleta-' + atleta.idAtleta">{{ atleta.apelido }} ({{ atleta.nomeCompleto }})</label>
+          </div>
+        </div>
+        <!-- MENSAGEM DE ERRO DINÂMICA -->
+        <div *ngIf="mensagemDeErroAtletas" class="error-message">
+          {{ mensagemDeErroAtletas }}
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit" [disabled]="form.invalid || !!mensagemDeErroAtletas">Criar Equipe</button>
+    </form>
+  </div>
+</div>

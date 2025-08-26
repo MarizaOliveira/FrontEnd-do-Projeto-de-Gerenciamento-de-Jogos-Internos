@@ -1,0 +1,86 @@
+<div class="register-container">
+  <div class="register-card">
+    <h2>Crie a sua Conta</h2>
+    <p>Preencha os seus dados para se registar como atleta.</p>
+
+    <form class="register-form" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <!-- Campos de texto (Nome, Apelido, etc.) -->
+      <div class="form-group">
+        <label for="nomeCompleto">Nome Completo</label>
+        <input type="text" id="nomeCompleto" placeholder="O seu nome completo" formControlName="nomeCompleto">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="apelido">Apelido</label>
+          <input type="text" id="apelido" placeholder="Como será chamado nos jogos" formControlName="apelido">
+        </div>
+        <div class="form-group">
+          <label for="matricula">Matrícula</label>
+          <input type="text" id="matricula" placeholder="A sua matrícula do IFS" formControlName="matricula">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="O seu email institucional ou pessoal" formControlName="email">
+      </div>
+      <div class="form-group">
+        <label for="telefone">Telefone</label>
+        <input type="tel" id="telefone" placeholder="(XX) XXXXX-XXXX" formControlName="telefone">
+      </div>
+      <div class="form-group">
+  <label for="senha">Senha</label>
+  <!-- 1. Adicionamos [ngClass] para aplicar a classe de erro -->
+  <input
+    type="password"
+    id="senha"
+    placeholder="Crie uma senha segura"
+    formControlName="senha"
+    [ngClass]="{ 'is-invalid': registerForm.get('senha')?.invalid && registerForm.get('senha')?.touched }"
+  >
+  <!-- 2. Adicionamos a mensagem de erro, que só aparece quando necessário -->
+  <div *ngIf="registerForm.get('senha')?.invalid && registerForm.get('senha')?.touched" class="error-message">
+    <div *ngIf="registerForm.get('senha')?.errors?.['minlength']">
+      A senha deve ter no mínimo 6 caracteres.
+    </div>
+  </div>
+</div>
+
+      <!-- =============================================================== -->
+      <!-- LÓGICA DE FILTRO CORRIGIDA -->
+      <!-- =============================================================== -->
+      <div class="form-row">
+        <!-- 1. Seletor de Campus -->
+        <div class="form-group">
+          <label for="campus">Campus</label>
+          <select id="campus" formControlName="idCampus">
+            <option [ngValue]="null" disabled>Selecione o seu campus</option>
+            <option *ngFor="let campus of campi" [ngValue]="campus.idCampus">
+              {{ campus.nome }}
+            </option>
+          </select>
+        </div>
+
+        <!-- 2. Seletor de Curso (só aparece depois de selecionar um campus) -->
+        <div class="form-group">
+          <label for="curso">Curso</label>
+          <select id="curso" formControlName="idCurso">
+            <option [ngValue]="null" disabled>Selecione o seu curso</option>
+            <option *ngFor="let curso of cursos" [ngValue]="curso.idCurso">
+              {{ curso.nome }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-register" [disabled]="!registerForm.valid">Registar</button>
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" routerLink="/">Cancelar</button>
+       
+      </div>
+    </form>
+
+    <div class="login-link">
+      <p>Já tem conta? <a routerLink="/login">Faça o login aqui</a></p>
+    </div>
+  </div>
+</div>
